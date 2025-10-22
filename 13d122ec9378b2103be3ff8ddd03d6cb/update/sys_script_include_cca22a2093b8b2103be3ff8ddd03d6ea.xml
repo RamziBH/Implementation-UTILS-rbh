@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_1002181_rbh_ap_0.HoCCatalogTaskUtils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>HoCCatalogTaskUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var HoCCatalogTaskUtils = Class.create();
+HoCCatalogTaskUtils.prototype = {
+
+    addVariables: function(current, taskID, vars) {
+        var sc = new GlideRecord('sc_item_option_mtom');
+        sc.addQuery('request_item', current.sys_id);
+        sc.addQuery('sc_item_option.item_option_new.nameNOT IN' + vars + "^sc_item_option.item_option_new.name!=label_user_info^sc_item_option.item_option_new.name!=label_request_info");
+        sc.query();
+        while (sc.next()) {
+            var setVar = new GlideRecord('sc_item_variables_task');
+            setVar.initialize();
+            setVar.task = taskID;
+            setVar.variable = sc.sc_item_option.item_option_new.getValue('sys_id');
+            setVar.insert();
+        }
+    },
+
+	getSOWURL: function(current) {
+        var instance = gs.getProperty('glide.servlet.uri');
+        var sowCatalogTask = "now/sow/record/" + current.getTableName() + "/";
+        var sowURL = instance + sowCatalogTask + current.getUniqueValue();
+
+        return sowURL;
+
+
+    },
+    getLink: function(current, text, lang) {
+        var instance = gs.getProperty('glide.servlet.uri');
+        var sowCatalogTask = "now/sow/record/" + current.getTableName() + "/";
+        var requestLink = '<a href="' + this.getSOWURL(current) + '" class="box" style="color: blue;font-size: 11pt;">' + gs.getMessageLang(text, lang) + '</a>';
+
+        return requestLink;
+
+    },
+    type: 'HoCCatalogTaskUtils'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-22 00:55:58</sys_created_on>
+        <sys_id>cca22a2093b8b2103be3ff8ddd03d6ea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>HoCCatalogTaskUtils</sys_name>
+        <sys_package display_value="RBH App Utils implementation" source="x_1002181_rbh_ap_0">13d122ec9378b2103be3ff8ddd03d6cb</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="RBH App Utils implementation">13d122ec9378b2103be3ff8ddd03d6cb</sys_scope>
+        <sys_update_name>sys_script_include_cca22a2093b8b2103be3ff8ddd03d6ea</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-22 00:55:58</sys_updated_on>
+    </sys_script_include>
+</record_update>
